@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网页自动滚屏</title>
+<style>
+body{font:17px/1.65 system-ui,sans-serif;margin:40px auto;padding:0 20px;max-width:650px;color:#162035;background:#f6f8fc}
+section{background:white;border:1px solid #dce3ee;border-radius:16px;padding:20px}
+button{font:inherit;background:#234b9b;color:white;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+textarea{box-sizing:border-box;width:100%;margin-top:12px;font:14px monospace}li{margin:.5em 0}
+article{margin:2rem 0;min-height:110vh}
+</style>
+<a href="./">返回 PDF 滚屏助手</a>
+<h1>网页自动滚屏</h1>
+<section>
+<h2>在 iPad Safari 中设置书签</h2>
+<ol>
+<li>点 Safari 的「分享 → 添加书签」，把本页保存为「网页自动滚屏」。</li>
+<li>点下方「复制书签代码」。在 Safari 的书签列表里编辑刚保存的书签，用复制的代码替换原网址，再保存。</li>
+<li>打开想阅读的网页，从书签列表点「网页自动滚屏」，然后点浮动控制栏上的「开始」。</li>
+</ol>
+<button id="copy" type="button">复制书签代码</button>
+<button id="demo" type="button">在本页试用</button>
+<textarea id="code" rows="3" readonly aria-label="书签代码"></textarea>
+<p id="status" role="status"></p>
+<p>适用于允许书签脚本运行的普通网页。浏览器内置页面和部分受限制的网站可能无法使用。</p>
+</section>
+<article>
+<h2>试用区域</h2>
+<p>点「在本页试用」，再点「开始」。用滑块调节滚动速度。</p>
+</article>
+<p>已到达试用页面底部。</p>
+<script src="web-scroll.js" defer></script>
+</html>

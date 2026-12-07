@@ -1,9 +1,11 @@
-const CACHE_NAME = 'pdf-tab-scroller-v1';
+const CACHE_NAME = 'pdf-tab-scroller-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon.svg',
+  './web-scroll.html',
+  './web-scroll.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'
 ];
 
@@ -15,12 +17,12 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(caches.delete('pdf-tab-scroller-v1').then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request).then((resp) => {
+    caches.open(CACHE_NAME).then((cache) => cache.match(e.request)).then((cached) => cached || fetch(e.request).then((resp) => {
       const copy = resp.clone();
       caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copy)).catch(() => {});
       return resp;
