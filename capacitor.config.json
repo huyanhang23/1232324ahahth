@@ -1,0 +1,9 @@
+{
+  "appId": "com.guitartab.pdfscroller",
+  "appName": "PDF吉他谱滚屏助手",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}
